@@ -18,10 +18,6 @@ if os.path.exists(".git/hooks"):  # check if we are in git repo
     subprocess.call("cp hooks/pre-commit .git/hooks/pre-commit", shell=True)
     subprocess.call("chmod +x .git/hooks/pre-commit", shell=True)
 
-app_data = "~/.retriever/scripts"
-if os.path.exists(app_data):
-    os.system("rm -r {}".format(app_data))
-
 __version__ = 'v3.1.1-dev'
 with open(os.path.join("retriever", "_version.py"), "w") as version_file:
     version_file.write("__version__ = " + "'" + __version__ + "'\n")
@@ -134,17 +130,3 @@ if current_platform != "windows":
     os.system("activate-global-python-argcomplete")
     # register for the current shell
     os.system(argcomplete_command)
-
-try:
-    from retriever.compile import compile
-    from retriever.lib.repository import check_for_updates
-    from retriever.lib.defaults import HOME_DIR
-
-    check_for_updates()
-    compile()
-    if os.path.exists(HOME_DIR):
-        retriever_path = os.getcwd()
-        with open(os.path.join(HOME_DIR, "retriever_path.txt"), "w+") as f:
-            f.write(retriever_path)
-except:
-   pass
