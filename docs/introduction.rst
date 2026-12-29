@@ -88,6 +88,10 @@ with the following packages installed:
 3. After installing, type ``retriever`` from a command prompt to see the available options of
    the Data Retriever. Use ``retriever --version`` to confirm the version installed on your system.
 
+Installing the package does not download or compile dataset scripts. The
+Retriever updates scripts when needed at runtime; run ``retriever update`` to
+download the latest scripts explicitly.
+
 Using the Data Retriever Commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
