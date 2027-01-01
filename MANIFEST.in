@@ -1,3 +1,5 @@
 include CITATION
 include LICENSE
 include requirements.txt
+recursive-include test *
+global-exclude __pycache__ *.py[co]
