@@ -1,6 +1,6 @@
 # -*- coding: latin-1 -*-
 #retriever
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -28,12 +28,12 @@ class main(Script):
                            "Baltic Sea, between Germany and Denmark."
         self.keywords = []
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.0.4'
+        self.version = '1.0.5'
         self.urls = {"zip": "https://ndownloader.figshare.com/files/5620326"}
         self.cleanup_func_table = Cleanup(
             correct_invalid_value, missing_values=[''])
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

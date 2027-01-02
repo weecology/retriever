@@ -3,7 +3,7 @@ import os
 import requests
 import imp
 from tqdm import tqdm
-from pkg_resources import parse_version
+from packaging.version import Version
 from retriever.lib.defaults import (REPOSITORY, RETRIEVER_REPOSITORY, SCRIPT_WRITE_PATH,
                                     HOME_DIR)
 from retriever.lib.models import file_exists
@@ -63,7 +63,7 @@ def check_for_updates(repo=REPOSITORY):
                     ''.join(script_name.split('.')[:-1]), [SCRIPT_WRITE_PATH])
                 new_module = imp.load_module(script_name, file_object, pathname, desc)
                 m = str(new_module.SCRIPT.version)
-                need_to_download = parse_version(str(script_version)) > parse_version(m)
+                need_to_download = Version(str(script_version)) > Version(m)
             except:
                 pass
             if need_to_download:

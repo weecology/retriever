@@ -12,7 +12,7 @@ from builtins import str
 
 from retriever.lib.templates import Script
 from retriever.lib.models import Table
-from pkg_resources import parse_version
+from packaging.version import Version
 import xml.etree.ElementTree as ET
 import datetime
 
@@ -33,13 +33,13 @@ class main(Script):
         self.title = "USA National Phenology Network"
         self.name = "npn"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '2.1.4'
+        self.version = '2.1.5'
         self.ref = "http://www.usanpn.org/results/data"
         self.keywords = ["Data Type > Phenology", "Spatial Scale > Continental"]
         self.description = "The data set was collected via Nature's Notebook phenology observation program (2009-present), and (2) Lilac and honeysuckle data (1955-present)"
         self.citation = "Schwartz, M. D., Ault, T. R., & J. L. Betancourt, 2012: Spring Onset Variations and Trends in the Continental USA: Past and Regional Assessment Using Temperature-Based Indices. International Journal of Climatology (published online, DOI: 10.1002/joc.3625)."
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

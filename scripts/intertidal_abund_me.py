@@ -1,5 +1,5 @@
 #retriever
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -35,11 +35,11 @@ class main(Script):
                            "percent cover by mussels, barnacles, fucoids, " \
                            "and other sessile organisms."
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.5.3'
+        self.version = '1.5.4'
         self.urls = {"main": "https://ndownloader.figshare.com/files/5600831"}
         self.cleanup_func_table = Cleanup(correct_invalid_value, missing_values=[-999.9])
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.cleanup_func_table = Cleanup(correct_invalid_value, nulls=[-999.9])

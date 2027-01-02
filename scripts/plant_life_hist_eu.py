@@ -1,7 +1,7 @@
 #retriever
 """Data Retriever script LEDA dataset"""
 from builtins import str
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -23,7 +23,7 @@ class main(Script):
         self.title = "A database on the life history traits of the Northwest European flora"
         self.name = "plant-life-hist-eu"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.5.0'
+        self.version = '1.5.1'
         self.ref = "http://www.uni-oldenburg.de/en/biology/landeco/research/projects/leda/"
         self.urls = {
             "Age_of_first_flowering": "http://www.uni-oldenburg.de/fileadmin/user_upload/biologie/ag/landeco/download/LEDA/Data_files/age_of_first_flowering.txt",
@@ -58,7 +58,7 @@ class main(Script):
         self.keywords = ['plants', 'observational']
         self.description = "The LEDA Traitbase provides information on plant traits that describe three key features of plant dynamics: persistence, regeneration and dispersal. "
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

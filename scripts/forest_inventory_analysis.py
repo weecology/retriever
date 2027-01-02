@@ -12,7 +12,7 @@ import os
 
 from retriever.lib.templates import Script
 from retriever.lib.models import Table
-from pkg_resources import parse_version
+from packaging.version import Version
 
 try:
     from retriever.lib.defaults import VERSION
@@ -31,7 +31,7 @@ class main(Script):
         self.title = "Forest Inventory and Analysis"
         self.name = "forest-inventory-analysis"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.4.4'
+        self.version = '1.4.5'
         self.ref = "http://fia.fs.fed.us/"
         self.urls = {"main": "https://apps.fs.usda.gov/fia/datamart/CSV/",
                      'species': 'https://apps.fs.usda.gov/fia/datamart/CSV/REF_SPECIES.csv'}
@@ -40,7 +40,7 @@ class main(Script):
         self.description = """WARNING: This dataset requires downloading many large files and will probably take several hours to finish installing."""
         self.addendum = """This dataset requires downloading many large files - please be patient."""
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

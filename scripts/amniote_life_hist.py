@@ -1,7 +1,7 @@
 # -*- coding: UTF-8 -*-
 #retriever
 
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -18,7 +18,7 @@ class main(Script):
         self.title = "Amniote life History database"
         self.name = "amniote-life-hist"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '2.0.4'
+        self.version = '2.0.5'
         self.ref = "https://figshare.com/collections/An_amniote_life-history_database_to_perform_comparative_" \
                    "analyses_with_birds_mammals_and_reptiles/3308127"
         self.urls = {"data": "https://ndownloader.figshare.com/files/8067269"}
@@ -31,7 +31,7 @@ class main(Script):
         self.cleanup_func_table = Cleanup(
             correct_invalid_value, missing_values=['-999'])
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords
@@ -98,7 +98,7 @@ class main(Script):
         table_main.ct_column = ct_column
         table_main.ct_names = ct_names
         table_main.columns = columns
-        if parse_version(VERSION).__str__() >= parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() >= Version("2.1.dev").__str__():
             filename = "Data_Files/Amniote_Database_Aug_2015.csv"
             engine.auto_create_table(table_main, filename=filename)
             engine.insert_data_from_file(engine.format_filename(filename))
@@ -122,7 +122,7 @@ class main(Script):
         table_references.ct_column = ct_column
         table_references.ct_names = ct_names
         table_references.columns = reference_columns
-        if parse_version(VERSION).__str__() >= parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() >= Version("2.1.dev").__str__():
             filename = "Data_Files/Amniote_Database_References_Aug_2015.csv"
             engine.auto_create_table(table_references, filename=filename)
             engine.insert_data_from_file(engine.format_filename(filename))
@@ -231,7 +231,7 @@ class main(Script):
         table_range.ct_column = ct_column
         table_range.ct_names = range_ct_names
         table_range.columns = range_columns
-        if parse_version(VERSION).__str__() >= parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() >= Version("2.1.dev").__str__():
             filename = "Data_Files/Amniote_Range_Count_Aug_2015.csv"
             engine.auto_create_table(table_range, filename=filename)
             engine.insert_data_from_file(engine.format_filename(filename))

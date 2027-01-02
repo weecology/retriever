@@ -8,7 +8,7 @@ from imp import reload
 
 import xlrd
 from builtins import range
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table
 from retriever.lib.templates import Script
@@ -30,7 +30,7 @@ class main(Script):
         self.title = "Global wood density database - Zanne et al. 2009"
         self.name = "wood-density"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.3.4'
+        self.version = '1.3.5'
         self.encoding = 'latin-1'
         self.urls = {
             "GWDD": "http://datadryad.org/bitstream/handle/10255/dryad.235/GlobalWoodDensityDatabase.xls?sequence=1"}
@@ -49,7 +49,7 @@ class main(Script):
         2. Provide recognition of the efforts of this group in the assembly of the data by using the citation for the database above.
         3. Recognize that these data were assembled by the group for various analyses and research questions. If any of these uses overlap with your interests, you recognize that group has precedence in addressing these questions."""
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

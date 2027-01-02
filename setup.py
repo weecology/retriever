@@ -6,7 +6,7 @@ import re
 import platform
 import subprocess
 
-from pkg_resources import parse_version
+from packaging.version import Version
 from setuptools import setup, find_packages
 
 current_platform = platform.system().lower()
@@ -29,7 +29,7 @@ with open(os.path.join("retriever", "_version.py"), "w") as version_file:
 
 
 def clean_version(v):
-    return parse_version(v).__repr__().lstrip("<Version('").rstrip("')>")
+    return str(Version(v))
 
 
 def read(*names, **kwargs):
@@ -105,7 +105,8 @@ setup(
         'requests',
         'pandas',
         'h5py',
-        'Pillow'
+        'Pillow',
+        'packaging'
     ],
     data_files=[('', ['CITATION'])],
     setup_requires=[],

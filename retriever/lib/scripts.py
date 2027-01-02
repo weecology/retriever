@@ -10,7 +10,7 @@ import difflib
 from os.path import join, exists
 from collections import OrderedDict
 
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.defaults import (SCRIPT_SEARCH_PATHS, VERSION, ENCODING,
                                     SCRIPT_WRITE_PATH, CITATION)
@@ -29,7 +29,7 @@ def check_retriever_minimum_version(module):
     m = module.name
 
     if hasattr(module, "retriever_minimum_version"):
-        if mod_ver.strip() and not parse_version(VERSION) >= parse_version("{}".format(mod_ver)):
+        if mod_ver.strip() and not Version(VERSION) >= Version("{}".format(mod_ver)):
             print("{} is supported by Retriever version "
                   "{}".format(m, mod_ver))
             print("Current version is {}".format(VERSION))
@@ -143,7 +143,7 @@ def name_matches(scripts, arg):
                                                                repo=RETRIEVER_REPOSITORY)
             else:
                 upstream_version = get_script_version_upstream(arg)
-            if not upstream_version or parse_version(local_version) >= parse_version(
+            if not upstream_version or Version(local_version) >= Version(
                     upstream_version):
                 return [script]
             prompt = (
@@ -210,7 +210,7 @@ def get_script(dataset):
                                                            repo=RETRIEVER_REPOSITORY)
         else:
             upstream_version = get_script_version_upstream(dataset)
-        if not upstream_version or parse_version(local_version) >= parse_version(
+        if not upstream_version or Version(local_version) >= Version(
                 upstream_version):
             return script
         prompt = ("A newer version of {dataset} is available. Would you like to download "

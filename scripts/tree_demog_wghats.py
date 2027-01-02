@@ -1,7 +1,7 @@
 # -*- coding: UTF-8 -*-
 #retriever
 
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -18,7 +18,7 @@ class main(Script):
         self.title = "Tree demography in Western Ghats, India - Pelissier et al. 2011"
         self.name = "tree-demog-wghats"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.3.2'
+        self.version = '1.3.3'
         self.ref = "https://figshare.com/collections/Tree_demography_in_an_undisturbed_" \
                    "Dipterocarp_permanent_sample_plot_at_Uppangala_Western_Ghats_of_India/3304026"
         self.urls = {"data": "https://ndownloader.figshare.com/files/5619033"}
@@ -30,7 +30,7 @@ class main(Script):
                            "Uppangala permanent sample plot (UPSP)."
         self.keywords = ["plants", "time-series", "observational"]
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

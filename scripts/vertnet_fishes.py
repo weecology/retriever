@@ -5,7 +5,7 @@
 import os
 
 from builtins import str
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table
 from retriever.lib.templates import Script
@@ -22,7 +22,7 @@ class main(Script):
         self.title = "Vertnet Fishes"
         self.name = "vertnet-fishes"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.1.3'
+        self.version = '1.1.4'
         self.ref = "http://vertnet.org/resources/datatoolscode.html"
         self.urls = {
             'fishes': 'https://de.iplantcollaborative.org/anon-files//iplant/home/shared/commons_repo/curated/Vertnet_Fishes_Sep2016/VertNet_Fishes_Sept2016.zip'
@@ -31,7 +31,7 @@ class main(Script):
         self.description = "Compilation of digitized museum records of fishes including locations, dates of collection, and some trait data."
         self.keywords = ['fishes']
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

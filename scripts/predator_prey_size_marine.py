@@ -1,7 +1,7 @@
 # -*- coding: UTF-8 -*-
 #retriever
 
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -18,7 +18,7 @@ class main(Script):
         self.title = "Marine Predator and Prey Body Sizes - Barnes et al. 2008"
         self.name = "predator-prey-size-marine"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '2.0.2'
+        self.version = '2.0.3'
         self.ref = "https://figshare.com/collections/PREDATOR_AND_PREY_BODY_SIZES_IN_MARINE_FOOD_WEBS/3300257"
         self.urls = {"data": "https://ndownloader.figshare.com/files/5601029"}
         self.citation = "C. Barnes, D. M. Bethea, R. D. Brodeur, J. Spitz, V. Ridoux, C. Pusineri, B. C. Chase, " \
@@ -30,7 +30,7 @@ class main(Script):
         self.keywords = ["fish", "literature-compilation", "size"]
         self.cleanup_func_table = Cleanup(correct_invalid_value, missing_values=['n/a', '0.0000E+00'])
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

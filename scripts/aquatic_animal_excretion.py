@@ -5,7 +5,7 @@
 import os
 
 from builtins import str
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table
 from retriever.lib.templates import Script
@@ -23,7 +23,7 @@ class main(Script):
         self.name = "aquatic-animal-excretion"
         self.retriever_minimum_version = '2.0.dev'
         self.encoding = "latin-1"
-        self.version = '1.1.6'
+        self.version = '1.1.7'
         self.ref = "http://onlinelibrary.wiley.com/doi/10.1002/ecy.1792/abstract"
         self.urls = {
             'aquatic_animals': 'https://esajournals.onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Fecy.1792&file=ecy1792-sup-0001-DataS1.zip'
@@ -46,7 +46,7 @@ class main(Script):
         self.description = "Dataset containing the nutrient cycling rates of individual animals."
         self.keywords = ['Aquatic']
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

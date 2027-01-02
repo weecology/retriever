@@ -11,7 +11,7 @@ import xlrd
 from retriever.lib.templates import Script
 from retriever.lib.models import Table
 from retriever.lib.excel import Excel
-from pkg_resources import parse_version
+from packaging.version import Version
 try:
     from retriever.lib.defaults import VERSION
 except ImportError:
@@ -26,7 +26,7 @@ class main(Script):
         self.title = "Alwyn H. Gentry Forest Transect Dataset"
         self.name = "gentry-forest-transects"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.4.4'
+        self.version = '1.4.5'
         self.urls = {"stems": "http://www.mobot.org/mobot/gentry/123/all_Excel.zip",
                      "sites": "https://ndownloader.figshare.com/files/5515373",
                      "species": "",
@@ -42,7 +42,7 @@ P.O. Box 299
 St. Louis, MO 63166-0299
 U.S.A. """
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords
@@ -58,7 +58,7 @@ U.S.A. """
         filelist = local_zip.namelist()
         local_zip.close()
 
-        if parse_version(VERSION).__str__() < parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() < Version("2.1.dev").__str__():
             filelist = [os.path.basename(filename) for filename in filelist]
 
         self.engine.download_files_from_archive(self.urls["stems"], filelist)

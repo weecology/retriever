@@ -5,7 +5,7 @@ import os
 import sys
 import subprocess
 import requests
-from pkg_resources import parse_version
+from packaging.version import Version
 from retriever.engines import choose_engine, engine_list
 from retriever.lib.scripts import SCRIPT_LIST, get_retriever_script_versions
 
@@ -40,7 +40,7 @@ def get_modified_scripts():
         local_script, local_version = item.lower().split(",")
         # check for new scripts or a change in versions for present scripts
         # repo script versions compared with upstream.
-        if parse_version(local_version) > upstream_versions[local_script]:
+        if Version(local_version) > Version(upstream_versions[local_script]):
             modified_list.append(os.path.basename(local_script).split('.')[0])
 
     return modified_list

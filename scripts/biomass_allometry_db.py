@@ -1,7 +1,7 @@
 #retriever
 
 """Retriever script for direct download of data data"""
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table, Cleanup, correct_invalid_value
 from retriever.lib.templates import Script
@@ -27,13 +27,13 @@ class main(Script):
         self.licenses = [{"name": "CC0-1.0"}]
         self.keywords = ['plants', 'observational']
         self.retriever_minimum_version = "2.0.dev"
-        self.version = "1.4.4"
+        self.version = "1.4.5"
         self.description = "The data set is a Biomass and allometry database " \
                            "(BAAD) for woody plants containing 259634 " \
                            "measurements collected in 176 different studies " \
                            "from 21084 individuals across 678 species."
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords
@@ -56,7 +56,7 @@ class main(Script):
         engine.download_files_from_archive(self.urls["BAAD"], file_names)
 
         # creating data from baad_data.csv
-        if parse_version(VERSION).__str__() >= parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() >= Version("2.1.dev").__str__():
             filename = "baad_data/baad_data.csv"
             engine.auto_create_table(Table("data",
                                            cleanup=self.cleanup_func_table),
@@ -70,7 +70,7 @@ class main(Script):
             engine.insert_data_from_file(engine.format_filename(filename))
 
         # creating methods from baad_methods.csv
-        if parse_version(VERSION).__str__() >= parse_version("2.1.dev").__str__():
+        if Version(VERSION).__str__() >= Version("2.1.dev").__str__():
             filename = "baad_data/baad_methods.csv"
             engine.auto_create_table(Table("methods", cleanup=self.cleanup_func_table),
                                      filename=filename)

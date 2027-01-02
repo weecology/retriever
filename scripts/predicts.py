@@ -11,7 +11,7 @@ standard_library.install_aliases()
 import os
 from retriever.lib.models import Table
 from retriever.lib.templates import Script
-from pkg_resources import parse_version
+from packaging.version import Version
 
 try:
     from retriever.lib.defaults import VERSION
@@ -34,12 +34,12 @@ class main(Script):
                         "http://dx.doi.org/10.5519/0066354"
         self.keywords = ['biodiversity', 'anthropogenic pressures']
         self.retriever_minimum_version = "2.0.dev"
-        self.version = "1.0.4"
+        self.version = "1.0.5"
         self.description = "A dataset of 3,250,404 measurements, " \
                            "collated from 26,114 sampling locations in 94 " \
                            "countries and representing 47,044 species."
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

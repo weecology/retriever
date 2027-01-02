@@ -7,7 +7,7 @@ standard_library.install_aliases()
 from builtins import range
 from retriever.lib.templates import Script
 import requests
-from pkg_resources import parse_version
+from packaging.version import Version
 
 try:
     from retriever.lib.defaults import VERSION
@@ -21,7 +21,7 @@ class main(Script):
         self.title = "PRISM Climate Data"
         self.name = "prism-climate"
         self.retriever_minimum_version = '2.0.dev'
-        self.version = '1.2.3'
+        self.version = '1.2.4'
         self.ref = "http://prism.oregonstate.edu/"
         self.urls = {
             "climate": "http://services.nacse.org/prism/data/public/4km/"}
@@ -32,7 +32,7 @@ class main(Script):
                            "to reveal short- and long-term climate patterns. "
         self.keywords = []
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords

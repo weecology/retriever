@@ -2,7 +2,7 @@
 #retriever
 
 import csv
-from pkg_resources import parse_version
+from packaging.version import Version
 
 from retriever.lib.models import Table
 from retriever.lib.templates import Script
@@ -27,7 +27,7 @@ class main(Script):
         self.urls = {
             "sql_file": "https://zenodo.org/record/2602708/files/BioTIMESQL02_04_2018.sql?download=1",
         }
-        self.version = "1.0.2"
+        self.version = "1.0.3"
         self.ref = "https://zenodo.org/record/1095628#.WskN7dPwYyn"
         self.citation = "Dornelas M, Antão LH, Moyes F, et al. BioTIME: A database of biodiversity time series for the Anthropocene. Global Ecology & Biogeography. 2018; 00:1 - 26. https://doi.org/10.1111/geb.12729."
         self.description = "The BioTIME database has species identities and abundances in ecological assemblages through time."
@@ -35,7 +35,7 @@ class main(Script):
         self.licenses = [{"name": "CC BY 4.0"}]
         self.encoding = "latin-1"
 
-        if parse_version(VERSION) <= parse_version("2.0.0"):
+        if Version(VERSION) <= Version("2.0.0"):
             self.shortname = self.name
             self.name = self.title
             self.tags = self.keywords
